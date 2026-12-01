@@ -1,0 +1,9 @@
+{
+  "name": "Animations",
+  "version": "1.0.0",
+  "description": "Six motion presets for the editor. Choose one in Settings → Appearance → Animations.",
+  "author": "OmniForge Studio",
+  "requires": "1.2.6",
+  "main": "main.js",
+  "style": "style.css"
+}

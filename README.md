@@ -4,13 +4,17 @@ Free mods for [WebStudio](https://omniforgestudio.com/webstudio), the desktop we
 
 ## Install a mod
 
-1. Download the mod's `.wsmod` file from the [Releases](../../releases/latest) page.
+1. Download the mod's `.wsmod` file from the [Releases](../../releases) page.
 2. In WebStudio open the **Mods** panel (puzzle icon) → **Import a .wsmod pack** → pick the file.
 
 Mods run inside WebStudio with the same access as the app, so only install mods you trust.
 Everything here is open source: read the code before you install it.
 
 ## Mods
+
+### Animations
+
+Choose a motion preset in **Settings → Appearance → Animations** in WebStudio 1.2.6 or later. Original preserves the platform default. True WebStudio adds a navigation wheel, pixel tab transitions and animated editing feedback. [Download Animations 1.0.0](../../releases/download/animations-1.0.0/animations.wsmod).
 
 ### Theme Pack (`themes/`)
 
