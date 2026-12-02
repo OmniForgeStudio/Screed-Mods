@@ -18,10 +18,11 @@ Choose a motion preset in **Settings → Appearance → Animations** in WebStudi
 
 ### Theme Pack (`themes/`)
 
-Nine themes, picked in **Settings → Appearance → Themes** (needs WebStudio 1.2.1 or newer):
+Ten themes, picked in **Settings → Appearance → Themes** (needs WebStudio 1.2.1 or newer):
 
 | Theme | Colours | What changes |
 | --- | --- | --- |
+| **Glassmorphic** | follows your Dark / Light setting | frosted menus and dialogs, translucent cards and a softly coloured background |
 | **Pixelated** | follows your Dark / Light setting | pixel font in the app and the editor, pixel-art icons, square corners, 8-bit buttons, drifting pixel clouds |
 | **Ocean** | deep sea blue + teal | rounded font, sea icons, waves and rising bubbles in the side bar |
 | **Hell** | black-red + fire orange | tall Oswald font, skull / dragon / fire icons, lava line, glowing buttons |

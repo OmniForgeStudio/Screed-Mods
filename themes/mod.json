@@ -1,7 +1,7 @@
 {
   "name": "Theme Pack",
-  "version": "1.0.0",
-  "description": "Nine themes for WebStudio: Pixelated, Ocean, Hell, Ultra Dark, Enlighten, Jungle, Candy World, Hacker and Synthwave. Fonts, icons, buttons and editor colours; all but Pixelated bring their own colours. Pick one in Settings → Appearance → Themes.",
+  "version": "1.0.1",
+  "description": "Ten themes for WebStudio: Pixelated, Ocean, Hell, Ultra Dark, Enlighten, Jungle, Candy World, Hacker, Synthwave and Glassmorphic. Fonts, icons, buttons and editor colours; all but Pixelated and Glassmorphic bring their own colours. Pick one in Settings → Appearance → Themes.",
   "author": "OmniForge Studio",
   "main": "main.js",
   "style": "style.css",

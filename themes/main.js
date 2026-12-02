@@ -1,5 +1,6 @@
 const THEMES = {
   default:   { label: 'Default (WebStudio)' },
+  glassmorphic: { label: 'Glassmorphic', keepColors: true },
   pixelated: { label: 'Pixelated', editorFont: "'WSM VT323', monospace", editorSize: 18, keepColors: true },
   ocean: { label: 'Ocean', editorFont: "'Fira Code', monospace", base: 'vs-dark',
     icons: { actExplorerBtn: 'fa-solid fa-anchor', actAssetsBtn: 'fa-solid fa-fish', actPaletteBtn: 'fa-solid fa-droplet', actPlaygroundBtn: 'fa-solid fa-water', actGitBtn: 'fa-solid fa-ship', actHistoryBtn: 'fa-solid fa-compass', actModsBtn: 'fa-solid fa-life-ring' },
@@ -126,12 +127,28 @@ function apply(name, quiet) {
   if (!quiet) ws.toast(t === 'default' ? 'Default theme' : `${th.label} theme`, 'success');
 }
 
+const descriptions = {
+  en: 'Choose fonts, icons and editor colours. Pixelated and Glassmorphic follow your light or dark appearance.',
+  tr: 'Yazı tiplerini, simgeleri ve düzenleyici renklerini seç. Pixelated ve Glassmorphic açık veya koyu görünümünü izler.',
+  de: 'Wähle Schriften, Symbole und Editorfarben. Pixelated und Glassmorphic folgen deinem hellen oder dunklen Erscheinungsbild.',
+  es: 'Elige fuentes, iconos y colores del editor. Pixelated y Glassmorphic siguen tu apariencia clara u oscura.',
+  fr: 'Choisissez les polices, les icônes et les couleurs de l’éditeur. Pixelated et Glassmorphic suivent votre apparence claire ou sombre.',
+  'pt-BR': 'Escolha fontes, ícones e cores do editor. Pixelated e Glassmorphic seguem sua aparência clara ou escura.',
+  it: 'Scegli caratteri, icone e colori dell’editor. Pixelated e Glassmorphic seguono il tuo aspetto chiaro o scuro.',
+  ru: 'Выберите шрифты, значки и цвета редактора. Pixelated и Glassmorphic используют выбранное светлое или тёмное оформление.',
+  'zh-CN': '选择字体、图标和编辑器颜色。Pixelated 和 Glassmorphic 会跟随浅色或深色外观。',
+  ja: 'フォント、アイコン、エディターの色を選べます。Pixelated と Glassmorphic はライト・ダークの設定に従います。',
+  ko: '글꼴, 아이콘, 편집기 색상을 선택하세요. Pixelated와 Glassmorphic는 라이트 또는 다크 모드 설정을 따릅니다.',
+  hi: 'फ़ॉन्ट, आइकन और संपादक के रंग चुनें। Pixelated और Glassmorphic आपके हल्के या गहरे रंग-रूप का इस्तेमाल करते हैं।',
+  ar: 'اختر الخطوط والأيقونات وألوان المحرر. يتبع Pixelated وGlassmorphic إعداد المظهر الفاتح أو الداكن.',
+  id: 'Pilih font, ikon, dan warna editor. Pixelated dan Glassmorphic mengikuti tampilan terang atau gelap yang Anda pilih.'
+};
 if (typeof ws.addSettings !== 'function') ws.toast('Theme Pack needs WebStudio 1.2.1 or newer for its Settings row. Until then use the command "Theme Pack: Next theme".', 'info');
 else ws.addSettings({
   section: 'appearance',
   items: [{
     label: 'Themes',
-    desc: 'Theme Pack mod: fonts, icons, artwork, animations and editor colours. Pixelated keeps your Dark/Light colours; the others bring their own.',
+    get desc() { return descriptions[document.documentElement.lang] || descriptions.en; },
     type: 'select',
     options: Object.entries(THEMES).map(([v, t]) => [v, t.label]),
     get: () => current,
