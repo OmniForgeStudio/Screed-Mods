@@ -75,7 +75,6 @@ function animateTabs(signal) {
       for (let row=0; row<8; row++) {
         for (let col=0; col<cols; col++) {
           const seed = ((row*37+col*17+row*col*3)%31)/30;
-          // A shallow diagonal wave carries the copper edge across the cream tab strip.
           const leading = dx > 0 ? 1 - col / cols : col / cols;
           const delay = light ? .16 * leading + .11 * row / 7 + .025 * seed : seed * .24;
           const phase = Math.max(0,Math.min(1,(t-delay)/(light ? .705 : .76)));
@@ -124,7 +123,6 @@ function actionMotion(signal) {
   const guest=document.querySelector('#liveFrame');
   const editor=()=>ws.editor;
   const animate=(el,frames,time=350)=>el?.animate(frames,{duration:time,easing:'cubic-bezier(.2,.8,.25,1)'});
-  // These editor actions have no public mod event. Preserve their return values and restore on disable.
   function after(name, effect, before) {
     const original=window[name];
     if(typeof original!=='function') return;
@@ -214,7 +212,6 @@ function actionMotion(signal) {
     const decoration=ed.createDecorationsCollection([{range:new monaco.Range(p.lineNumber,index+1,p.lineNumber,(end<0?line.length:end)+1),options:{inlineClassName:'wsm-source-trace'}}]);
     setTimeout(()=>decoration.clear(),750);
   },selectedBox);
-  // Mark the actual chosen section inside the script-free Reaver review.
   after('chooseReaverSections',()=>{
     const frame=[...document.querySelectorAll('.rr-work iframe')].at(-1);
     if(!frame)return;

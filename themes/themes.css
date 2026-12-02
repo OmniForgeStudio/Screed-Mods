@@ -1,8 +1,3 @@
-/* Theme Pack for WebStudio. Selectors use html:root[...] so the colour themes beat the app's
-   :root[data-theme="light"] rules: they decide the colours, not Dark/Light (except Pixelated).
-   Every theme restyles: fonts, top bar, activity bar, side panels, tabs, buttons, status bar,
-   scrollbars, selection, dialogs, plus an animated scene on the start screen and preview. */
-
 /* ═════════════ shared ═════════════ */
 html[data-wsm-theme] body { font-family: var(--font-sans); }
 html[data-wsm-theme] .editor-empty-state, html[data-wsm-theme] .preview-empty { overflow: hidden; }
@@ -11,7 +6,6 @@ html[data-wsm-theme] .editor-empty-state::before, html[data-wsm-theme] .editor-e
 html[data-wsm-theme] .preview-empty::before, html[data-wsm-theme] .preview-empty::after { pointer-events: none; }
 html[data-wsm-theme] .activity-bar { position: relative; }
 
-/* ═════════════ PIXELATED: pixel fonts + pixel-art icons + 8-bit everything. Colours: your Dark/Light ═════════════ */
 html:root[data-wsm-theme="pixelated"] {
   --font-sans: 'WSM Pixelify Sans', 'Inter', sans-serif;
   --font-mono: 'WSM VT323', monospace;
@@ -19,11 +13,9 @@ html:root[data-wsm-theme="pixelated"] {
 }
 html[data-wsm-theme="pixelated"] body { -webkit-font-smoothing: none; }
 html[data-wsm-theme="pixelated"] :is(.btn, .ws-input, .ws-window, .ctx-menu, .toast, .editor-tab, .seg-control, .seg-control button, .exp-icon-btn, .act-btn) { border-radius: 0 !important; }
-/* 8-bit buttons: hard drop shadow, they "press" down */
 html[data-wsm-theme="pixelated"] .btn { box-shadow: 3px 3px 0 0 var(--border) !important; transition: transform .05s, box-shadow .05s; }
 html[data-wsm-theme="pixelated"] .btn-primary { box-shadow: 3px 3px 0 0 color-mix(in srgb, var(--accent) 45%, #000) !important; }
 html[data-wsm-theme="pixelated"] .btn:active { transform: translate(3px, 3px); box-shadow: none !important; }
-/* stepped pixel frame around windows and menus */
 html[data-wsm-theme="pixelated"] :is(.ws-window, .ctx-menu, .toast) {
   border: 0 !important;
   box-shadow: 0 -3px 0 0 var(--text-dim), 0 3px 0 0 var(--text-dim), -3px 0 0 0 var(--text-dim), 3px 0 0 0 var(--text-dim), 6px 6px 0 0 rgba(0, 0, 0, .35) !important;
@@ -34,7 +26,6 @@ html[data-wsm-theme="pixelated"] :is(.app-topbar, .editor-statusbar) {
   background-size: 4px 4px;
 }
 html[data-wsm-theme="pixelated"] .app-topbar { border-bottom: 3px solid var(--border); }
-/* active tab + active activity button: chunky pixel markers */
 html[data-wsm-theme="pixelated"] .editor-tab.active { box-shadow: inset 0 -4px 0 0 var(--accent); }
 html[data-wsm-theme="pixelated"] .act-btn.active::before { width: 4px !important; border-radius: 0 !important; }
 html[data-wsm-theme="pixelated"] ::-webkit-scrollbar { width: 12px; height: 12px; }
@@ -54,7 +45,6 @@ html:root[data-wsm-theme="ocean"] {
   --radius-sm: 8px; --radius: 12px; --radius-lg: 18px;
   --font-sans: 'Nunito', 'Inter', sans-serif;
 }
-/* top bar: a wave rolls along its bottom edge */
 html[data-wsm-theme="ocean"] .app-topbar { background: linear-gradient(#082035, #061423); box-shadow: inset 0 -2px 0 rgba(45, 212, 191, .45); }
 html[data-wsm-theme="ocean"] .btn-primary { background: linear-gradient(135deg, #14b8a6, #0ea5e9) !important; border: 0 !important; border-radius: 999px !important; box-shadow: 0 4px 16px rgba(45, 212, 191, .3); }
 html[data-wsm-theme="ocean"] .btn-primary:hover { box-shadow: 0 0 0 4px rgba(45, 212, 191, .18), 0 6px 22px rgba(56, 189, 248, .35); }
@@ -77,7 +67,6 @@ html:root[data-wsm-theme="hell"] {
 }
 html[data-wsm-theme="hell"] body { letter-spacing: .02em; }
 html[data-wsm-theme="hell"] .panel-title { letter-spacing: .14em; color: #ff8a5c; text-shadow: 0 0 10px rgba(255, 77, 26, .45); }
-/* top bar: a flowing lava line */
 html[data-wsm-theme="hell"] .app-topbar {
   background-image: linear-gradient(90deg, #7f1d1d, #ff4d1a, #fbbf24, #ff4d1a, #7f1d1d), linear-gradient(#170607, #0a0303);
   background-size: 240px 2px, auto; background-position: 0 100%, 0 0; background-repeat: repeat-x, no-repeat;
@@ -90,7 +79,6 @@ html[data-wsm-theme="hell"] ::-webkit-scrollbar-thumb { background: linear-gradi
 html[data-wsm-theme="hell"] ::selection { background: rgba(255, 77, 26, .45); }
 html[data-wsm-theme="hell"] .ws-window { box-shadow: 0 0 0 1px rgba(255, 77, 26, .35), 0 0 40px rgba(255, 50, 10, .25), 0 24px 60px rgba(0, 0, 0, .8); }
 
-/* ═════════════ ULTRA DARK: true black, hairlines, a slow starfield ═════════════ */
 html:root[data-wsm-theme="ultradark"] {
   --bg-base: #000; --bg-panel: #000; --bg-sidebar: #000; --bg-editor: #000; --bg-topbar: #000;
   --bg-raised: #0b0b0b; --bg-sunken: #000; --bg-hover: #141414; --border: #161616; --border-subtle: #0e0e0e;
@@ -108,7 +96,6 @@ html[data-wsm-theme="ultradark"] ::-webkit-scrollbar-thumb { background: #1a1a1a
 html[data-wsm-theme="ultradark"] ::selection { background: rgba(167, 139, 250, .3); }
 html[data-wsm-theme="ultradark"] .ws-window { box-shadow: 0 0 0 1px #1e1e1e, 0 30px 80px #000; }
 
-/* ═════════════ ENLIGHTEN: warm paper, gold and slowly turning sun rays ═════════════ */
 html:root[data-wsm-theme="enlighten"] {
   --bg-base: #fbf8f0; --bg-panel: #fffdf7; --bg-sidebar: #f7f1e3; --bg-editor: #fffdf6; --bg-topbar: #f4ecd8;
   --bg-raised: #ffffff; --bg-sunken: #f1e9d5; --bg-hover: #efe4c8; --border: #e6d9b8; --border-subtle: #efe5cc;
@@ -131,7 +118,6 @@ html[data-wsm-theme="enlighten"] ::selection { background: rgba(250, 204, 21, .4
 html[data-wsm-theme="enlighten"] .ws-window { box-shadow: 0 0 0 1px #e6d9b8, 0 20px 50px rgba(120, 90, 20, .2); }
 html[data-wsm-theme="enlighten"] .empty-logo { filter: drop-shadow(0 0 18px rgba(250, 204, 21, .6)); }
 
-/* ═════════════ JUNGLE: vines, canopy, fireflies ═════════════ */
 html:root[data-wsm-theme="jungle"] {
   --bg-base: #08150c; --bg-panel: #0d1f12; --bg-sidebar: #0a1a0f; --bg-editor: #0b1a0f; --bg-topbar: #071209;
   --bg-raised: #14301c; --bg-sunken: #061009; --bg-hover: #183a22; --border: #1f4528; --border-subtle: #16341e;
@@ -151,7 +137,6 @@ html[data-wsm-theme="jungle"] ::-webkit-scrollbar-thumb { background: #2f5a35 !i
 html[data-wsm-theme="jungle"] ::selection { background: rgba(163, 230, 53, .35); }
 html[data-wsm-theme="jungle"] .ws-window { box-shadow: 0 0 0 1px #1f4528, 0 24px 60px rgba(0, 0, 0, .6); }
 
-/* ═════════════ CANDY WORLD: pastel, bubbly, sprinkles everywhere ═════════════ */
 html:root[data-wsm-theme="candy"] {
   --bg-base: #fff0f7; --bg-panel: #fff7fb; --bg-sidebar: #ffe9f4; --bg-editor: #fff5fb; --bg-topbar: #ffd9ec;
   --bg-raised: #ffffff; --bg-sunken: #ffe4f1; --bg-hover: #ffd6ea; --border: #f9b9d8; --border-subtle: #fcd3e7;
@@ -163,7 +148,6 @@ html:root[data-wsm-theme="candy"] {
   --font-sans: 'WSM Fredoka', 'Nunito', sans-serif;
   color-scheme: light;
 }
-/* top bar: candy-cane stripes slide along the bottom */
 html[data-wsm-theme="candy"] .app-topbar {
   background-image: repeating-linear-gradient(-45deg, #ff8fc8 0 8px, #ffffff 8px 16px, #a78bfa 16px 24px, #ffffff 24px 32px), linear-gradient(#ffe2f0, #ffd9ec);
   background-size: 240px 4px, auto; background-position: 0 100%, 0 0; background-repeat: repeat-x, no-repeat;
@@ -177,7 +161,6 @@ html[data-wsm-theme="candy"] ::-webkit-scrollbar-thumb { background: linear-grad
 html[data-wsm-theme="candy"] ::selection { background: #fbcfe8; }
 html[data-wsm-theme="candy"] .ws-window { box-shadow: 0 0 0 3px #fbcfe8, 0 20px 50px rgba(236, 72, 153, .25); }
 
-/* ═════════════ HACKER: green phosphor, CRT scanlines, falling code ═════════════ */
 html:root[data-wsm-theme="hacker"] {
   --bg-base: #000; --bg-panel: #010702; --bg-sidebar: #000; --bg-editor: #020a03; --bg-topbar: #000;
   --bg-raised: #031006; --bg-sunken: #000; --bg-hover: #062010; --border: #0d3a17; --border-subtle: #082612;
@@ -191,7 +174,6 @@ html:root[data-wsm-theme="hacker"] {
 html[data-wsm-theme="hacker"] body { text-shadow: 0 0 6px rgba(57, 255, 106, .35); }
 html[data-wsm-theme="hacker"] .panel-title { text-transform: uppercase; letter-spacing: .12em; }
 html[data-wsm-theme="hacker"] .panel-title::before { content: "> "; }
-/* faint CRT scanlines and a slight flicker on the app itself (never on the website preview) */
 html[data-wsm-theme="hacker"] :is(.editor-pane, .side-panel, .app-topbar) { position: relative; }
 html[data-wsm-theme="hacker"] .app-topbar { box-shadow: inset 0 -1px 0 #0d3a17, 0 0 12px rgba(57, 255, 106, .12); }
 html[data-wsm-theme="hacker"] .editor-statusbar::before { content: "root@webstudio:~$ "; color: #39ff6a; padding: 0 8px; white-space: nowrap; }
@@ -206,7 +188,6 @@ html[data-wsm-theme="hacker"] ::selection { background: #39ff6a; color: #000; }
 html[data-wsm-theme="hacker"] .ws-window { box-shadow: 0 0 0 1px #39ff6a, 0 0 30px rgba(57, 255, 106, .2); }
 html[data-wsm-theme="hacker"] .empty-logo { filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(6) brightness(1.1) drop-shadow(0 0 10px #39ff6a); }
 
-/* ═════════════ SYNTHWAVE: neon sun, perspective grid, 80s chrome ═════════════ */
 html:root[data-wsm-theme="synthwave"] {
   --bg-base: #160827; --bg-panel: #1d0b33; --bg-sidebar: #19092d; --bg-editor: #1a0b2e; --bg-topbar: #12061f;
   --bg-raised: #2a1048; --bg-sunken: #0f0519; --bg-hover: #321459; --border: #3d1a66; --border-subtle: #2c1250;
@@ -232,21 +213,17 @@ html[data-wsm-theme="synthwave"] ::selection { background: rgba(255, 62, 200, .4
 html[data-wsm-theme="synthwave"] .ws-window { box-shadow: 0 0 0 1px #ff3ec8, 0 0 30px rgba(255, 62, 200, .3), 0 24px 60px rgba(0, 0, 0, .7); }
 html[data-wsm-theme="synthwave"] .empty-logo { filter: drop-shadow(0 0 12px #ff3ec8); }
 
-/* decorations sit behind the activity bar buttons, never on top of them */
-/* Candy World: one candy cane rising from the bottom of the main editor area, leaning slightly right */
 html[data-wsm-theme="candy"] .editor-empty-state {
   background-image: url(img:candy-cane); background-repeat: no-repeat;
   background-position: right 5% bottom -60px; background-size: auto 250px;
 }
 html[data-wsm-theme] .activity-bar > * { position: relative; z-index: 1; }
 
-/* Ocean: the waves at the bottom of the activity bar, above the Settings button (behind it, not on top) */
 html[data-wsm-theme="ocean"] .activity-bar::before {
   content: ""; position: absolute; inset: auto 0 0 0; height: 160px; z-index: 0; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 120'%3E%3Cpath d='M0 40q12-8 24 0t24 0v80H0z' fill='%232dd4bf' opacity='.10'/%3E%3Cpath d='M0 62q12-8 24 0t24 0v58H0z' fill='%2338bdf8' opacity='.12'/%3E%3Cpath d='M0 84q12-8 24 0t24 0v36H0z' fill='%232dd4bf' opacity='.16'/%3E%3C/svg%3E") bottom / 100% auto no-repeat;
 }
 
-/* Pixelated: the pixel clouds drifting across the start screen and the empty preview */
 html[data-wsm-theme="pixelated"] :is(.editor-empty-state, .preview-empty)::before {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .55; image-rendering: pixelated;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' shape-rendering='crispEdges'%3E%3Cg fill='%23888' opacity='.5'%3E%3Cpath d='M8 8h12v2h4v4H4v-4h4zM70 20h10v2h4v4H66v-4h4zM100 4h8v2h3v3H97V6h3z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 480px 160px repeat-x;
@@ -256,7 +233,6 @@ html[data-wsm-theme="pixelated"] :is(.editor-empty-state, .preview-empty)::befor
 html.reduce-motion[data-wsm-theme="pixelated"] :is(.editor-empty-state, .preview-empty)::before { animation: none; }
 @media (prefers-reduced-motion: reduce) { html[data-wsm-theme="pixelated"] :is(.editor-empty-state, .preview-empty)::before { animation: none; } }
 
-/* Ocean keeps its bubbles rising in the activity bar (behind the buttons, never in the way) */
 html[data-wsm-theme="ocean"] .activity-bar::after {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 200'%3E%3Cg fill='none' stroke='%239cc7e0' opacity='.5'%3E%3Ccircle cx='12' cy='30' r='3'/%3E%3Ccircle cx='34' cy='90' r='2'/%3E%3Ccircle cx='20' cy='150' r='4'/%3E%3Ccircle cx='38' cy='190' r='2.5'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 200px repeat-y;

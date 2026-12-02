@@ -1,7 +1,3 @@
-// Builds every mod in this repo into an installable .wsmod file.
-//   node build.js            → dist/<mod>.wsmod  (+ dist/<mod>/ as a ready-to-install folder)
-// A mod folder has mod.json + main.js; style.css is assembled from fonts.css + themes.css when
-// those exist (otherwise an existing style.css is used as is).
 const fs = require('fs');
 const path = require('path');
 const { createZip, readZip } = require('./tools/zip');
@@ -19,7 +15,6 @@ for (const id of mods) {
   const parts = ['fonts.css', 'themes.css'].map(f => path.join(dir, f)).filter(f => fs.existsSync(f));
   let style = parts.length ? parts.map(f => fs.readFileSync(f, 'utf8')).join('\n')
     : (fs.existsSync(path.join(dir, 'style.css')) ? fs.readFileSync(path.join(dir, 'style.css'), 'utf8') : '');
-  // url(img:name) → the picture in <mod>/img/name.png (or .jpg), embedded so the mod works offline
   style = style.replace(/url\(img:([\w-]+)\)/g, (m, name) => {
     const f = ['.png', '.jpg'].map(ext => path.join(dir, 'img', name + ext)).find(p => fs.existsSync(p));
     if (!f) throw new Error(`${id}: missing img/${name}.png or .jpg`);

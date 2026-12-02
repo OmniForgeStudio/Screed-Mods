@@ -1,5 +1,3 @@
-// Minimal ZIP reader/writer (deflate via zlib) — used for .wsmod mod packs.
-// No dependencies; supports stored (0) and deflate (8) entries, UTF-8 names.
 const zlib = require('zlib');
 
 const CRC_TABLE = (() => {
@@ -18,7 +16,6 @@ function crc32(buf) {
   return (c ^ 0xffffffff) >>> 0;
 }
 
-// entries: [{ name: 'folder/file.js', data: Buffer }]
 function createZip(entries) {
   const parts = [];
   const central = [];
@@ -74,7 +71,6 @@ function createZip(entries) {
   return Buffer.concat([...parts, cdBuf, end]);
 }
 
-// returns [{ name, data: Buffer }] (directories skipped)
 function readZip(buf) {
   let eocd = -1;
   for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) {

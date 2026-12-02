@@ -1,8 +1,3 @@
-// Theme Pack: a WebStudio mod (WebStudio 1.2.1+ for the Settings row; older versions get a command).
-// Colours, fonts, artwork and animations live in style.css under html[data-wsm-theme="..."].
-// This file adds Settings → Appearance → Themes, draws the pixel-art icons, swaps icons,
-// recolours the code editor (background AND syntax) and restores everything when turned off.
-
 const THEMES = {
   default:   { label: 'Default (WebStudio)' },
   pixelated: { label: 'Pixelated', editorFont: "'WSM VT323', monospace", editorSize: 18, keepColors: true },
@@ -40,8 +35,6 @@ const THEMES = {
     tokens: { comment: '7d5ba6', keyword: 'ff3ec8', string: 'fdf06f', number: 'ff8b3d', tag: '36f9f6', attr: 'fe4450', attrValue: '72f1b8', type: 'b893ff', delimiter: 'c792ea' } }
 };
 
-// ── pixel-art icons for Pixelated (8×8, '#' = filled). Drawn as masks in the icon's own colour,
-// so they follow Dark/Light. Unlisted icons keep their normal (sharp) look.
 const PIXEL_ICONS = {
   'fa-copy':        ['..#####.', '..#...#.', '#####.#.', '#...#.#.', '#...#.#.', '#...###.', '#...#...', '#####...'],
   'fa-magnifying-glass': ['.####...', '#....#..', '#....#..', '#....#..', '.####...', '....##..', '.....##.', '......##'],
@@ -81,7 +74,6 @@ const root = document.documentElement;
 const originalIcons = new Map();
 let current = 'default';
 
-// the user's own editor font and size (Settings → Editor), never a themed one
 const userFont = () => { try { const p = state.editorPrefs; return { fontFamily: p.fontFamily, fontSize: p.fontSize }; } catch (e) { return {}; } };
 const editors = () => { try { return ws.monaco ? ws.monaco.editor.getEditors() : (ws.editor ? [ws.editor] : []); } catch (e) { return ws.editor ? [ws.editor] : []; } };
 
@@ -128,7 +120,7 @@ function apply(name, quiet) {
   const th = THEMES[t];
   if (t === 'default') root.removeAttribute('data-wsm-theme'); else root.setAttribute('data-wsm-theme', t);
   swapIcons(th.icons);
-  if (t === 'default' || th.keepColors) ws.setTheme(ws.getTheme());   // the app paints its own dark/light editor colours back
+  if (t === 'default' || th.keepColors) ws.setTheme(ws.getTheme());
   applyEditor(th);
   ws.storage.set('theme', t);
   if (!quiet) ws.toast(t === 'default' ? 'Default theme' : `${th.label} theme`, 'success');
@@ -151,7 +143,6 @@ ws.addCommand('Theme Pack: Next theme', () => {
   apply(names[(names.indexOf(current) + 1) % names.length]);
 });
 
-// the app re-applies its own editor theme on Dark/Light changes; colour themes stay in charge
 ws.on('themeChange', () => { if (current !== 'default') setTimeout(() => applyEditor(THEMES[current]), 0); });
 ws.on('fileOpen', () => { if (current !== 'default') applyEditor(THEMES[current]); });
 
@@ -159,7 +150,7 @@ apply(ws.storage.get('theme') || 'default', true);
 
 module.exports = {
   deactivate() {
-    current = 'default';               // so the last themeChange doesn't re-apply a theme
+    current = 'default';
     root.removeAttribute('data-wsm-theme');
     restoreIcons();
     for (const ed of editors()) ed.updateOptions(userFont());
