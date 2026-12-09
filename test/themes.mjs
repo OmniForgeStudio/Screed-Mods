@@ -8,7 +8,18 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const MODS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ROOT = path.resolve(process.env.WEBSTUDIO_SOURCE || path.join(MODS, '../webstudio'));
+function locateScreed() {
+  if (process.env.SCREED_SOURCE) return path.resolve(process.env.SCREED_SOURCE);
+  const parent = path.dirname(MODS);
+  for (const entry of fs.readdirSync(parent, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const dir = path.join(parent, entry.name);
+    const manifest = path.join(dir, 'package.json');
+    if (fs.existsSync(manifest) && JSON.parse(fs.readFileSync(manifest, 'utf8')).name === 'screed-desktop') return dir;
+  }
+  throw new Error('Set SCREED_SOURCE to the Screed source folder.');
+}
+const ROOT = locateScreed();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const J = JSON.stringify;
 const outAt = process.argv.indexOf('--out');
@@ -33,7 +44,7 @@ for (const id of ['animations', 'themes']) {
 }
 const electron = createRequire(path.join(ROOT, 'package.json'))('electron');
 const PORT = 9400 + Math.floor(Math.random() * 400);
-const app = spawn(electron, ['.', '--disable-gpu', `--user-data-dir=${profile}`, `--remote-debugging-port=${PORT}`], { cwd: ROOT, stdio: 'ignore', env: { ...process.env, WEBSTUDIO_AI_DIR: path.join(work, 'WebStudio AI') } });
+const app = spawn(electron, ['.', '--disable-gpu', `--user-data-dir=${profile}`, `--remote-debugging-port=${PORT}`], { cwd: ROOT, stdio: 'ignore', env: { ...process.env, LOCALAPPDATA: work } });
 let ws, nextId = 1, step = 'start';
 const pending = new Map(), problems = [];
 const IGNORE = /Electron Security Warning|DevTools|Autofill\.|favicon|net::ERR_ABORTED/i;
@@ -66,7 +77,7 @@ async function connect() {
       for (let k = 0; k < 60; k++) { if (await ev('typeof state !== "undefined" && !!state.editor').catch(() => false)) return; await sleep(500); }
     } catch (e) {}
   }
-  throw new Error('WebStudio did not start');
+  throw new Error('Screed did not start');
 }
 const stop = () => { if (app.exitCode === null) app.kill(); };
 process.once('exit', stop);
@@ -101,6 +112,7 @@ try {
       await ev("document.querySelector('.ctx-menu')?.remove(); chat.sb = {}; chat.me = 'fixture'; showChatTab()");
       await screenshot(step + '-chat');
       await ev('closeChatTab()');
+      if (id === 'hacker') assert.match(await ev("getComputedStyle(document.querySelector('.editor-statusbar'), '::before').content"), /root@screed/);
       if (id === 'glassmorphic') {
         await ev('openCommandPalette()');
         assert.match(await ev("getComputedStyle(document.querySelector('.cmd-box')).backdropFilter"), /blur/);

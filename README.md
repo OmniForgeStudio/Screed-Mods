@@ -18,7 +18,7 @@ Choose a motion preset in **Settings → Appearance → Animations** in Screed 1
 
 ### Theme Pack (`themes/`)
 
-[Download Theme Pack 1.0.1](../../releases/download/themes-1.0.1/themes.srmod). Ten themes, picked in **Settings → Appearance → Themes** (needs Screed 1.2.1 or newer):
+[Download Theme Pack 1.0.2](../../releases/download/themes-1.0.2/themes.srmod). Ten themes, picked in **Settings → Appearance → Themes** (needs Screed 1.2.1 or newer):
 
 | Theme | Colours | What changes |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ Choose a motion preset in **Settings → Appearance → Animations** in Screed 1
 | **Enlighten** | warm and bright | Lexend font, sun / feather / dove icons, golden buttons |
 | **Jungle** | deep green + lime | Poppins font, tree / frog / leaf icons, leafy buttons |
 | **Candy World** | pastel pink | bubbly Fredoka font, ice cream / candy icons, candy-stripe top bar, rainbow status bar, pill buttons |
-| **Hacker** | green phosphor on black | monospace everything, terminal icons, `[ BUTTONS ]`, a root prompt in the status bar |
+| **Hacker** | green phosphor on black | monospace everything, terminal icons, `[ BUTTONS ]`, a root@screed prompt in the status bar |
 | **Synthwave** | neon purple + pink | Orbitron titles, retro icons, neon buttons and glow |
 
 Every colour theme also recolours the code editor: background and syntax colours.
