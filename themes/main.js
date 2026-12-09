@@ -1,5 +1,5 @@
 const THEMES = {
-  default:   { label: 'Default (WebStudio)' },
+  default:   { label: 'Default (Screed)' },
   glassmorphic: { label: 'Glassmorphic', keepColors: true },
   pixelated: { label: 'Pixelated', editorFont: "'WSM VT323', monospace", editorSize: 18, keepColors: true },
   ocean: { label: 'Ocean', editorFont: "'Fira Code', monospace", base: 'vs-dark',
@@ -143,7 +143,7 @@ const descriptions = {
   ar: 'اختر الخطوط والأيقونات وألوان المحرر. يتبع Pixelated وGlassmorphic إعداد المظهر الفاتح أو الداكن.',
   id: 'Pilih font, ikon, dan warna editor. Pixelated dan Glassmorphic mengikuti tampilan terang atau gelap yang Anda pilih.'
 };
-if (typeof ws.addSettings !== 'function') ws.toast('Theme Pack needs WebStudio 1.2.1 or newer for its Settings row. Until then use the command "Theme Pack: Next theme".', 'info');
+if (typeof ws.addSettings !== 'function') ws.toast('Theme Pack needs Screed 1.2.1 or newer for its Settings row. Until then use the command "Theme Pack: Next theme".', 'info');
 else ws.addSettings({
   section: 'appearance',
   items: [{

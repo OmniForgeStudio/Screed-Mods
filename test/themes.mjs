@@ -23,11 +23,13 @@ fs.writeFileSync(path.join(proj, 'index.html'), '<html><head></head><body><main>
 fs.writeFileSync(path.join(proj, 'style.css'), '');
 
 const { readZip } = require('../tools/zip');
-for (const entry of readZip(fs.readFileSync(path.join(MODS, 'dist/themes.wsmod')))) {
-  assert.ok(/^themes\/(mod\.json|main\.js|style\.css)$/.test(entry.name));
-  const dest = path.join(profile, 'mods', entry.name);
-  fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.writeFileSync(dest, entry.data);
+for (const id of ['animations', 'themes']) {
+  for (const entry of readZip(fs.readFileSync(path.join(MODS, 'dist', id + '.srmod')))) {
+    assert.ok(['mod.json','main.js','style.css'].some(file => entry.name === id + '/' + file));
+    const dest = path.join(profile, 'mods', entry.name);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, entry.data);
+  }
 }
 const electron = createRequire(path.join(ROOT, 'package.json'))('electron');
 const PORT = 9400 + Math.floor(Math.random() * 400);
@@ -117,6 +119,16 @@ try {
       }
     }
   }
+  await ev("window.motionRow = modRuntime.settings.find(s => s.mod === 'animations').items[0]");
+  const modes = await ev("motionRow.options.map(pair => pair[0])");
+  assert.equal(modes.length, 6);
+  await ev("themeRow.set('glassmorphic')");
+  for (const mode of [...modes, 'original']) {
+    await ev(`motionRow.set(${J(mode)})`);
+    assert.equal(await ev("document.documentElement.dataset.wsmMotion || 'original'"), mode);
+    assert.equal(await ev("!!document.querySelector('.activity-bar [data-wheel-face]')"), mode === 'studio');
+  }
+  console.log('Six motion presets and restoring platform motion passed');
   assert.deepEqual(problems, []);
   console.log(ids.length * 2, 'theme and appearance combinations passed');
 } finally {

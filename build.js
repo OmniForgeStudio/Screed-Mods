@@ -31,6 +31,6 @@ for (const id of mods) {
   });
   const zip = createZip(entries);
   readZip(zip);                                                   // round-trip check
-  fs.writeFileSync(path.join(DIST, `${id}.wsmod`), zip);
-  console.log(`${id}.wsmod  ${(zip.length / 1024).toFixed(1)} KB  (${manifest.name} ${manifest.version})`);
+  fs.writeFileSync(path.join(DIST, `${id}.srmod`), zip);
+  console.log(`${id}.srmod  ${(zip.length / 1024).toFixed(1)} KB  (${manifest.name} ${manifest.version})`);
 }

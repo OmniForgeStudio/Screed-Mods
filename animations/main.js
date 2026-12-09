@@ -1,6 +1,6 @@
 const presets = [
   ['original', 'Original (platform default)'], ['jiggly', 'Jiggly'], ['smooth', 'Smooth'],
-  ['over', 'Over Animated'], ['plus', 'Over Animated+'], ['studio', 'True WebStudio']
+  ['over', 'Over Animated'], ['plus', 'Over Animated+'], ['studio', 'True Screed']
 ];
 const root = document.documentElement;
 const rail = document.querySelector('.activity-bar');
@@ -65,8 +65,9 @@ function animateTabs(signal) {
       const scale = bounds.width / bar.offsetWidth || 1;
       canvas.style.left = bar.offsetLeft + 'px';
       canvas.style.top = bar.offsetTop + 'px';
-      canvas.width = bar.clientWidth;
-      canvas.height = 8 * cell;
+      if (canvas.width !== bar.clientWidth) canvas.width = bar.clientWidth;
+      if (canvas.height !== 8 * cell) canvas.height = 8 * cell;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       const a = origin.getBoundingClientRect(), b = tab.getBoundingClientRect();
       const x0 = (a.left-bounds.left)/scale, dx = (b.left-a.left)/scale;
       const cols = Math.max(origin.offsetWidth,tab.offsetWidth)/cell;

@@ -1,24 +1,24 @@
-# WebStudio Mods
+# Screed Mods
 
-Free mods for [WebStudio](https://omniforgestudio.com/webstudio), the desktop web IDE by OmniForge Studio.
+Free mods for [Screed](https://omniforgestudio.com/screed), the desktop web IDE by OmniForge Studio.
 
 ## Install a mod
 
-1. Download the mod's `.wsmod` file from the [Releases](../../releases) page.
-2. In WebStudio open the **Mods** panel (puzzle icon) → **Import a .wsmod pack** → pick the file.
+1. Download the mod's `.srmod` file from the [Releases](../../releases) page.
+2. In Screed open the **Mods** panel (puzzle icon) → **Import a .srmod pack** → pick the file.
 
-Mods run inside WebStudio with the same access as the app, so only install mods you trust.
+Mods run inside Screed with the same access as the app, so only install mods you trust.
 Everything here is open source: read the code before you install it.
 
 ## Mods
 
 ### Animations
 
-Choose a motion preset in **Settings → Appearance → Animations** in WebStudio 1.2.6 or later. Original preserves the platform default. True WebStudio adds a navigation wheel, pixel tab transitions and animated editing feedback. [Download Animations 1.0.0](../../releases/download/animations-1.0.0/animations.wsmod).
+Choose a motion preset in **Settings → Appearance → Animations** in Screed 1.2.6 or later. Original preserves the platform default. True Screed adds a navigation wheel, pixel tab transitions and animated editing feedback. [Download Animations 1.0.1](../../releases/download/animations-1.0.1/animations.srmod).
 
 ### Theme Pack (`themes/`)
 
-Ten themes, picked in **Settings → Appearance → Themes** (needs WebStudio 1.2.1 or newer):
+[Download Theme Pack 1.0.1](../../releases/download/themes-1.0.1/themes.srmod). Ten themes, picked in **Settings → Appearance → Themes** (needs Screed 1.2.1 or newer):
 
 | Theme | Colours | What changes |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Ten themes, picked in **Settings → Appearance → Themes** (needs WebStudio 1.
 | **Synthwave** | neon purple + pink | Orbitron titles, retro icons, neon buttons and glow |
 
 Every colour theme also recolours the code editor: background and syntax colours.
-Turning the mod off restores WebStudio's own look. Command: **Theme Pack: Next theme** (Ctrl+Shift+P).
+Turning the mod off restores Screed's own look. Command: **Theme Pack: Next theme** (Ctrl+Shift+P).
 
 Fonts Pixelify Sans, VT323, Oswald, Fredoka and Orbitron are embedded under the SIL Open Font License 1.1.
 
@@ -42,9 +42,9 @@ Fonts Pixelify Sans, VT323, Oswald, Fredoka and Orbitron are embedded under the 
 
 A mod is a folder with `mod.json` and `main.js` (optional `style.css`). `main.js` gets a `ws` object:
 `ws.addStyle`, `ws.addCommand`, `ws.addPanel`, `ws.addSettings`, `ws.on('fileOpen' | 'save' | 'themeChange' …)`,
-`ws.storage`, `ws.editor` and more. The full list is in WebStudio: **Mods panel → API**.
+`ws.storage`, `ws.editor` and more. The full list is in Screed: **Mods panel → API**.
 
-Build the `.wsmod` files from this repo:
+Build the `.srmod` files from this repo:
 
 ```bash
 node build.js
